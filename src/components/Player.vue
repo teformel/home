@@ -65,7 +65,7 @@ const props = defineProps({
   // id
   songId: {
     type: String,
-    default: "7452421335",
+    default: "",
   },
   // 列表是否默认折叠
   listFolded: {
@@ -87,6 +87,7 @@ const listHeight = computed(() => {
 onMounted(() => {
   nextTick(() => {
     try {
+      if (!import.meta.env.VITE_SONG_API || !props.songId) return;
       getPlayerList(props.songServer, props.songType, props.songId).then((res) => {
         console.log(res);
         // 更改播放器加载状态

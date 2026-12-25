@@ -22,16 +22,18 @@
       <SwiperSlide v-for="site in siteLinksList" :key="site">
         <el-row class="link-all" :gutter="20">
           <el-col v-for="(item, index) in site" :span="8" :key="item">
-            <div
+            <a
               class="item cards"
               :style="index < 3 ? 'margin-bottom: 20px' : null"
-              @click="jumpLink(item)"
+              :href="item.link"
+              target="_blank"
+              rel="noopener noreferrer"
             >
               <Icon size="26">
                 <component :is="siteIcon[item.icon]" />
               </Icon>
               <span class="name text-hidden">{{ item.name }}</span>
-            </div>
+            </a>
           </el-col>
         </el-row>
       </SwiperSlide>
@@ -44,12 +46,9 @@
 import { Icon } from "@vicons/utils";
 // 可前往 https://www.xicons.org 自行挑选并在此处引入
 import { Link, Blog, Github, Compass, LaptopCode } from "@vicons/fa";
-import { mainStore } from "@/store";
 import { Swiper, SwiperSlide } from "swiper/vue";
 import { Pagination, Mousewheel } from "swiper/modules";
 import siteLinks from "@/assets/siteLinks.json";
-
-const store = mainStore();
 
 // 计算网站链接
 const siteLinksList = computed(() => {
@@ -67,15 +66,6 @@ const siteIcon = {
   Github,
   Compass,
   LaptopCode,
-};
-
-// 链接跳转
-const jumpLink = (data) => {
-  if (data.name === "音乐" && store.musicClick) {
-    if (typeof $openList === "function") $openList();
-  } else {
-    window.open(data.link, "_blank");
-  }
 };
 
 onMounted(() => {
@@ -131,6 +121,8 @@ onMounted(() => {
   .link-all {
     height: 220px;
     .item {
+      color: inherit;
+      text-decoration: none;
       height: 100px;
       width: 100%;
       display: flex;
