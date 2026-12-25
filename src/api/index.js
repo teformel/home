@@ -50,26 +50,38 @@ export const getHitokoto = async () => {
 };
 
 /**
- * 天气
+ * 天气（经自建 API 代理，无需前端 Key）
  */
 
-// 获取高德地理位置信息
-export const getAdcode = async (key) => {
-  const res = await fetch(`https://restapi.amap.com/v3/ip?key=${key}`);
-  return await res.json();
-};
+// API 服务地址，默认为 Serv00 上的正式接口
+const apiBase = import.meta.env.VITE_API_BASE || "https://api.maorila.cc.cd";
 
-// 获取高德地理天气信息
-export const getWeather = async (key, city) => {
-  const res = await fetch(
-    `https://restapi.amap.com/v3/weather/weatherInfo?key=${key}&city=${city}`,
-  );
-  return await res.json();
-};
+// 获取访客定位 + 实时天气
+export const getWeatherInfo = async () => {
+  const geoRes = await fetch(`${apiBase}/api/geoip`);
+  const geo = await geoRes.json();
+  if (!geo.ok) throw new Error(geo.error?.message || "地区查询失败");
 
-// 获取教书先生天气 API
-// https://api.oioweb.cn/doc/weather/GetWeather
-export const getOtherWeather = async () => {
-  const res = await fetch("https://api.oioweb.cn/api/weather/GetWeather");
-  return await res.json();
+  const { city, latitude, longitude } = geo.data;
+
+  // 优先按城市名查询（返回中文名称），失败时回退经纬度
+  let res;
+  if (city) {
+    res = await fetch(`${apiBase}/api/weather?city=${encodeURIComponent(city)}`);
+    if (!res.ok) res = null;
+  }
+  if (!res) {
+    res = await fetch(`${apiBase}/api/weather?lat=${latitude}&lon=${longitude}`);
+  }
+  const result = await res.json();
+  if (!result.ok) throw new Error(result.error?.message || "天气查询失败");
+
+  return {
+    city: result.data.city || city || "未知地区",
+    weather: result.data.weather,
+    temperature: result.data.temperature,
+    humidity: result.data.humidity,
+    winddirection: result.data.winddirection,
+    windpower: result.data.windpower,
+  };
 };
