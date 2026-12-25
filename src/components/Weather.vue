@@ -41,46 +41,35 @@ const weatherData = reactive({
   },
 });
 
-// 取出天气平均值
-const getTemperature = (min, max) => {
-  try {
-    // 计算平均值并四舍五入
-    const average = (Number(min) + Number(max)) / 2;
-    return Math.round(average);
-  } catch (error) {
-    console.error("计算温度出现错误：", error);
-    return "NaN";
-  }
-};
-
 // 获取天气数据
 const getWeatherData = async () => {
+  if (!mainKey) return;
+
   try {
-    // 获取地理位置信息
-    if (!mainKey) {
-      return;
-    } else {
-      // 获取 Adcode
-      const adCode = await getAdcode(mainKey);
-      console.log(adCode);
-      if (adCode.infocode !== "10000") {
-        throw "地区查询失败";
-      }
-      weatherData.adCode = {
-        city: adCode.city,
-        adcode: adCode.adcode,
-      };
-      // 获取天气信息
-      const result = await getWeather(mainKey, weatherData.adCode.adcode);
-      weatherData.weather = {
-        weather: result.lives[0].weather,
-        temperature: result.lives[0].temperature,
-        winddirection: result.lives[0].winddirection,
-        windpower: result.lives[0].windpower,
-      };
+    const adCode = await getAdcode(mainKey);
+    if (adCode.infocode !== "10000" || !adCode.adcode) {
+      throw new Error(adCode.info || "地区查询失败");
     }
+
+    weatherData.adCode = {
+      city: adCode.city || adCode.province || "未知地区",
+      adcode: adCode.adcode,
+    };
+
+    const result = await getWeather(mainKey, weatherData.adCode.adcode);
+    if (result.infocode !== "10000" || !result.lives?.length) {
+      throw new Error(result.info || "天气查询失败");
+    }
+
+    const live = result.lives[0];
+    weatherData.weather = {
+      weather: live.weather,
+      temperature: live.temperature,
+      winddirection: live.winddirection,
+      windpower: live.windpower,
+    };
   } catch (error) {
-    console.error("天气信息获取失败:" + error);
+    console.error("天气信息获取失败:", error.message || error);
     onError("天气信息获取失败");
   }
 };

@@ -35,7 +35,11 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Configure site environment
-        run: cp .env.example .env.production
+        run: |
+          cp .env.example .env.production
+          sed -i "s|^VITE_WEATHER_KEY = .*|VITE_WEATHER_KEY = $VITE_WEATHER_KEY|" .env.production
+        env:
+          VITE_WEATHER_KEY: ${{ secrets.VITE_WEATHER_KEY }}
 
       - name: Build
         run: pnpm run build
