@@ -5,6 +5,16 @@
     "link": "https://blog.maorila.cc.cd/"
   },
   {
+    "icon": "Github",
+    "name": "GitHub",
+    "link": "https://github.com/teformel"
+  },
+  {
+    "icon": "LaptopCode",
+    "name": "NixOS 配置",
+    "link": "https://github.com/teformel/nixos-config"
+  },
+  {
     "icon": "Compass",
     "name": "实验室",
     "link": "https://teformel.serv00.net/"

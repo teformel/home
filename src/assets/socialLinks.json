@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "name": "GitHub",
+    "icon": "/images/icon/github.png",
+    "tip": "看看我的开源项目",
+    "url": "https://github.com/teformel"
+  },
+  {
+    "name": "Email",
+    "icon": "/images/icon/email.png",
+    "tip": "来封邮件聊聊",
+    "url": "mailto:maorila@qq.com"
+  }
+]
