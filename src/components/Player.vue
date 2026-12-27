@@ -113,6 +113,26 @@ onMounted(() => {
   });
 });
 
+// 监听播放器设置变化，实时应用到已挂载的 aplayer 实例
+watch(
+  () => store.playerLoop,
+  (v) => {
+    if (player.value && player.value.aplayer) player.value.aplayer.loop = v;
+  },
+);
+watch(
+  () => store.playerOrder,
+  (v) => {
+    if (player.value && player.value.aplayer) player.value.aplayer.order = v;
+  },
+);
+watch(
+  () => store.playerAutoplay,
+  (v) => {
+    if (player.value && player.value.aplayer) player.value.aplayer.autoplay = v;
+  },
+);
+
 // 播放
 const onPlay = () => {
   console.log("播放");

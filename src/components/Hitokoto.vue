@@ -11,7 +11,7 @@
       <div
         class="open-music"
         v-show="openMusicShow && store.musicIsOk"
-        @click="store.musicOpenState = true"
+        @click="onMusicOpen"
       >
         <music-menu theme="filled" size="18" fill="#efefef" />
         <span>打开音乐播放器</span>
@@ -37,6 +37,21 @@ const store = mainStore();
 
 // 开启音乐面板按钮显隐
 const openMusicShow = ref(false);
+
+// 点击音乐：根据「音乐点击是否打开面板」设置决定行为
+const onMusicOpen = () => {
+  if (store.musicClick) {
+    // 打开音乐控制面板
+    store.musicOpenState = true;
+  } else {
+    // 直接展开歌曲列表
+    if (typeof window.$openList === "function") {
+      window.$openList();
+    } else {
+      store.musicOpenState = true;
+    }
+  }
+};
 
 // 一言数据
 const hitokotoData = reactive({
