@@ -81,7 +81,7 @@ export const getWeatherInfo = async () => {
     weather: result.data.weather,
     temperature: result.data.temperature,
     humidity: result.data.humidity,
-    winddirection: result.data.winddirection,
-    windpower: result.data.windpower,
+    winddirection: result.data.winddirection ?? result.data.windDirection,
+    windpower: result.data.windpower ?? result.data.windPower,
   };
 };
